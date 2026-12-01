@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <defs>
+    <linearGradient id="skin" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#90b94e"/><stop offset="1" stop-color="#28472a"/></linearGradient>
+    <linearGradient id="flesh" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e7ed9b"/><stop offset="1" stop-color="#9fbd51"/></linearGradient>
+    <radialGradient id="pit"><stop stop-color="#a66a34"/><stop offset="1" stop-color="#4f2e21"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <ellipse cx="437" cy="633" rx="300" ry="28" fill="#07110a" opacity=".28" filter="url(#shadow)"/>
+  <g fill="none" stroke="#28512b" stroke-linecap="round" stroke-width="20">
+    <path d="M470 440C500 292 610 203 746 155"/><path d="M505 365C410 265 338 185 260 100"/>
+  </g>
+  <g fill="#4d8c45" stroke="#b3d273" stroke-opacity=".5" stroke-width="4">
+    <path d="M727 164c-84-5-128-47-134-113 70-6 125 28 134 113Z"/>
+    <path d="M727 164c21-77 72-112 139-103-5 72-49 113-139 103Z"/>
+    <path d="M257 111c-69-22-99-70-89-126 62 9 98 50 89 126Z"/>
+    <path d="M257 111c38-59 89-75 137-49-25 55-69 76-137 49Z"/>
+    <path d="M506 363c-63-47-77-105-43-159 59 32 78 85 43 159Z"/>
+    <path d="M506 363c59-47 117-48 158-3-45 47-100 54-158 3Z"/>
+  </g>
+  <g transform="rotate(-17 340 430)">
+    <path d="M340 197c-111 0-184 118-175 257 9 134 83 211 175 211s166-77 175-211c9-139-64-257-175-257Z" fill="url(#skin)"/>
+    <path d="M340 224c-87 0-143 102-136 225 7 110 61 178 136 178s129-68 136-178c7-123-49-225-136-225Z" fill="url(#flesh)"/>
+    <ellipse cx="340" cy="453" rx="67" ry="78" fill="url(#pit)"/>
+    <path d="M340 246v97" stroke="#f4f3bc" stroke-opacity=".5" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(12 620 488)">
+    <path d="M620 336c-69 0-117 73-112 160 5 78 51 129 112 129s107-51 112-129c5-87-43-160-112-160Z" fill="url(#skin)"/>
+    <path d="M620 356c-53 0-89 61-85 133 4 63 38 107 85 107s81-44 85-107c4-72-32-133-85-133Z" fill="url(#flesh)"/>
+    <ellipse cx="620" cy="490" rx="43" ry="49" fill="url(#pit)"/>
+  </g>
+</svg>

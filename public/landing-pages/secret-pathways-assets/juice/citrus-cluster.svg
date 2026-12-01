@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <defs>
+    <radialGradient id="orange" cx="35%" cy="28%"><stop stop-color="#ffe38b"/><stop offset=".42" stop-color="#ffad36"/><stop offset="1" stop-color="#d75c1e"/></radialGradient>
+    <radialGradient id="lime" cx="30%" cy="30%"><stop stop-color="#d8ed80"/><stop offset="1" stop-color="#5a9a3d"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="15"/></filter>
+  </defs>
+  <ellipse cx="440" cy="635" rx="300" ry="26" fill="#07110a" opacity=".3" filter="url(#shadow)"/>
+  <g fill="none" stroke="#426e31" stroke-width="18" stroke-linecap="round"><path d="M449 421C475 266 605 172 753 147"/><path d="M486 361C402 256 323 183 215 145"/></g>
+  <g fill="#76a94a">
+    <path d="M744 158c-57-65-57-119-10-163 56 50 64 104 10 163Z"/>
+    <path d="M744 158c18-74 62-107 125-96-7 64-47 98-125 96Z"/>
+    <path d="M220 151c-50-61-43-115 8-153 48 52 50 104-8 153Z"/>
+    <path d="M220 151c29-69 79-94 138-66-18 65-61 91-138 66Z"/>
+  </g>
+  <g transform="rotate(-14 337 421)">
+    <circle cx="337" cy="421" r="205" fill="url(#orange)"/>
+    <circle cx="337" cy="421" r="157" fill="#fff1bc"/>
+    <circle cx="337" cy="421" r="139" fill="#ffb02e"/>
+    <g fill="#fff0bd">
+      <path d="M337 282c15 0 27 42 27 139s-12 139-27 139-27-42-27-139 12-139 27-139Z"/>
+      <path d="M476 421c0 15-42 27-139 27s-139-12-139-27 42-27 139-27 139 12 139 27Z" transform="rotate(45 337 421)"/>
+      <path d="M476 421c0 15-42 27-139 27s-139-12-139-27 42-27 139-27 139 12 139 27Z" transform="rotate(-45 337 421)"/>
+    </g>
+    <circle cx="337" cy="421" r="24" fill="#fff0bd"/>
+  </g>
+  <g transform="rotate(13 652 489)">
+    <circle cx="652" cy="489" r="139" fill="url(#lime)"/>
+    <circle cx="652" cy="489" r="100" fill="#eff3bd"/>
+    <circle cx="652" cy="489" r="84" fill="#d9e96e"/>
+    <path d="M652 405v168M568 489h168M593 430l118 118M711 430 593 548" stroke="#f3f5c5" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="652" cy="489" r="17" fill="#f3f5c5"/>
+  </g>
+</svg>

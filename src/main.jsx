@@ -12,7 +12,7 @@ function Scene() {
         bodyFont="onest"
         headingWeight="400"
         bodyWeight="300"
-        primaryColor="#e0231c"
+        primaryColor="#8fb94f"
         headingSize={46}
         bodySize={17}
         headingLetterSpacing={-0.012}

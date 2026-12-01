@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kage — Where stillness reveals the unseen</title>
-<meta name="description" content="A five-chapter night walk through a Kyoto mountain temple. Charred cypress, lantern light and a vermilion moon, rendered live in WebGL.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070a'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23e0231c'/%3E%3Crect x='4' y='8' width='24' height='2.6' fill='%23dfe7e0'/%3E%3Crect x='7' y='13' width='18' height='2' fill='%23dfe7e0'/%3E%3C/svg%3E">
+<title>Pokat Kocok Pringsewu — Segar setiap hari</title>
+<meta name="description" content="Pokat kocok dan jus buah segar di Pringsewu. Pilih menu mulai Rp6.000, lalu kunjungi toko kami.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070a'/%3E%3Cellipse cx='16' cy='18' rx='8' ry='10' fill='%238bb34c'/%3E%3Cellipse cx='16' cy='20' rx='3' ry='4' fill='%23784c2a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="secret-pathways-assets/fonts.css">
 <style>
 /* ============================================================= tokens */
 :root{
-  --ink:#05070a;          /* page black */
-  --ink-2:#0a0e12;        /* raised black */
-  --bone:#dfe7e0;         /* the pale sage white of the wordmark */
-  --bone-dim:#aab4ad;
-  --muted:#78837c;
-  --line:rgba(223,231,224,.13);
-  --line-soft:rgba(223,231,224,.07);
-  --vermilion:#e0231c;
-  --ember:#ff5a3c;
-  --gold:#c9a24a;
+  --ink:#07110a;
+  --ink-2:#101b11;
+  --bone:#eff3df;
+  --bone-dim:#c0cbaa;
+  --muted:#87937c;
+  --line:rgba(223,239,196,.16);
+  --line-soft:rgba(223,239,196,.09);
+  --vermilion:#9acb53;
+  --ember:#f6b94e;
+  --gold:#f2c65a;
   --pad:clamp(20px, 3.4vw, 56px);
   --nav-h:84px;
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ============================================================= layers */
 #gl{
   position:fixed; inset:0; width:100%; height:100%;
-  display:block; z-index:0; background:#05070a;
+  display:block; z-index:0; background:#07110a;
 }
 #grain{
   position:fixed; inset:-1px; z-index:60; pointer-events:none;
@@ -94,7 +94,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 
 /* ============================================================= preloader */
 #pre{
-  position:fixed; inset:0; z-index:100; background:#05070a;
+  position:fixed; inset:0; z-index:100; background:#07110a;
   display:flex; align-items:center; justify-content:center;
   transition:opacity .8s var(--ease), visibility .8s;
 }
@@ -148,6 +148,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   position:relative; font-size:11px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
   color:var(--bone-dim); display:block; height:15px; line-height:15px; overflow:hidden;
 }
+.admin-link{ padding:0; border:0; background:none; font:inherit; cursor:pointer; }
 .nav-link span{ display:block; height:15px; line-height:15px; transition:transform .55s var(--ease-out), color .3s; }
 .nav-link .alt{ position:absolute; inset:0; transform:translate3d(0,100%,0); color:var(--bone); letter-spacing:.32em; }
 .nav-link:hover span{ transform:translate3d(0,-100%,0); }
@@ -201,8 +202,8 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   transition:transform .8s var(--ease-out);
 }
 .peek-fr{ display:block; aspect-ratio:16/10;
-  background:linear-gradient(180deg, rgba(3,6,9,.04) 24%, rgba(3,6,9,.48) 100%),
-    url('secret-pathways-assets/generated/kage-sanmon-preview.webp') center / cover no-repeat;
+  background:linear-gradient(180deg, rgba(3,6,9,.02) 24%, rgba(3,6,9,.48) 100%),
+    url('secret-pathways-assets/generated/pokat-avocado.jpg') center / cover no-repeat;
   outline:1px solid rgba(223,231,224,.16); outline-offset:-1px;
   box-shadow:0 34px 70px -30px rgba(0,0,0,.9); transition:outline-color .5s; }
 .peek:hover{ transform:translate3d(0,-5px,0); }
@@ -285,17 +286,17 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .card:nth-child(1) .card-fr{
   background:
     linear-gradient(180deg,rgba(3,6,9,.04) 36%,rgba(3,6,9,.72) 100%),
-    url('secret-pathways-assets/generated/kage-approach.webp') center / cover no-repeat;
+    url('secret-pathways-assets/generated/pokat-avocado.jpg') center / cover no-repeat;
 }
 .card:nth-child(2) .card-fr{
   background:
     linear-gradient(180deg,rgba(3,6,9,.06) 36%,rgba(3,6,9,.74) 100%),
-    url('secret-pathways-assets/generated/kage-lantern-court.webp') center / cover no-repeat;
+    url('secret-pathways-assets/generated/pokat-mix.jpg') center / cover no-repeat;
 }
 .card:nth-child(3) .card-fr{
   background:
     linear-gradient(180deg,rgba(3,6,9,.05) 36%,rgba(3,6,9,.74) 100%),
-    url('secret-pathways-assets/generated/kage-moonwater.webp') center / cover no-repeat;
+    url('secret-pathways-assets/generated/pokat-orange.jpg') center / cover no-repeat;
 }
 .card-fr::after{ content:''; position:absolute; inset:0;
   background:linear-gradient(transparent 46%, rgba(4,6,9,.80)); pointer-events:none; }
@@ -358,16 +359,16 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 /* fixed, or the gradient is measured against a 6000-pixel body box and the
    moon ends up somewhere around the curriculum table */
 .no-webgl body{ background:
-  radial-gradient(11vw 11vw at 73% 17%, rgba(232,52,28,.95), rgba(158,20,16,.62) 44%, rgba(96,12,12,.20) 64%, transparent 72%),
-  radial-gradient(38vw 32vw at 50% 46%, rgba(228,104,24,.40), rgba(122,42,10,.18) 54%, transparent 74%),
-  radial-gradient(120% 80% at 50% 0%, rgba(120,150,158,.16), transparent 60%), #05070a;
+  radial-gradient(11vw 11vw at 73% 17%, rgba(246,185,78,.82), rgba(126,161,63,.45) 44%, rgba(54,91,40,.18) 64%, transparent 72%),
+  radial-gradient(38vw 32vw at 50% 46%, rgba(91,147,63,.38), rgba(55,97,47,.18) 54%, transparent 74%),
+  radial-gradient(120% 80% at 50% 0%, rgba(160,190,126,.13), transparent 60%), #07110a;
   background-attachment:fixed; }
-.no-webgl .peek-fr{ background:linear-gradient(160deg,#162326,#0b1013 55%,#241010); }
+.no-webgl .peek-fr{ background:linear-gradient(160deg,#203922,#0b160e 55%,#352411),url('secret-pathways-assets/generated/pokat-avocado.jpg') center/cover; }
 .no-webgl .word-fb{
   display:block; position:absolute; left:0; right:0; bottom:16%; z-index:1;
   font-family:'Wordmark','Onest',sans-serif; font-weight:600; font-size:21.4vw; line-height:.78;
   letter-spacing:.052em; text-align:center; pointer-events:none;
-  background:linear-gradient(#e2ece5, #97a89c); -webkit-background-clip:text; background-clip:text;
+  background:linear-gradient(#eff3df, #a5c66b); -webkit-background-clip:text; background-clip:text;
   color:transparent;
 }
 /* The live hero has no foot scrim, but the fallback still needs one: there it
@@ -380,7 +381,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .card-lab{ position:absolute; left:16px; right:16px; bottom:14px; z-index:2;
   display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
 .card-lab b{ font-size:clamp(13px,1.15vw,17px); font-weight:400; letter-spacing:.02em; text-transform:uppercase; }
-.card-lab .jp{ font-size:11px; letter-spacing:.3em; color:rgba(223,231,224,.62); }
+.card-lab .jp{ font-size:11px; letter-spacing:.08em; color:rgba(223,231,224,.72); }
 .card-ar{ position:absolute; top:14px; right:14px; z-index:2; width:26px; height:26px;
   opacity:0; transform:translate3d(-4px,4px,0); transition:.5s var(--ease-out); }
 .card:hover .card-ar{ opacity:1; transform:none; }
@@ -399,7 +400,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   cursor:pointer; transition:padding .5s var(--ease-out);
 }
 .les::before{ content:''; position:absolute; left:calc(var(--pad) * -1); right:0; top:0; bottom:0;
-  background:linear-gradient(90deg, rgba(224,35,28,.09), transparent 46%);
+  background:linear-gradient(90deg, rgba(154,203,83,.12), transparent 46%);
   opacity:0; transition:opacity .55s var(--ease); pointer-events:none; }
 .les:hover::before{ opacity:1; }
 .les:hover{ padding-left:clamp(8px,1.2vw,18px); }
@@ -430,6 +431,142 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .cta:hover{ color:#05070a; border-color:var(--bone); }
 .cta:hover i{ transform:none; }
 .cta:hover svg path{ stroke:#05070a; }
+
+/* — menu and local ordering */
+.product-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.product-card{
+  min-width:0; overflow:hidden; border:1px solid var(--line-soft);
+  background:rgba(7,17,10,.84); backdrop-filter:blur(8px);
+}
+.product-card > img{ width:100%; height:clamp(160px,17vw,230px); object-fit:cover; }
+.product-info{ padding:clamp(18px,2.1vw,30px); }
+.product-kicker{ font-size:9px; font-weight:500; letter-spacing:.22em; color:var(--muted); }
+.product-info h3{ margin-top:10px; font-size:clamp(20px,2.1vw,30px); }
+.product-info p{ min-height:46px; margin:9px 0 22px; color:var(--bone-dim); font-size:13px; }
+.product-buy{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.product-buy > b{ font-size:20px; font-weight:400; color:var(--bone); }
+.add-product{
+  padding:10px 15px; border:1px solid var(--line); border-radius:999px;
+  color:var(--bone); font-size:10px; font-weight:500; letter-spacing:.12em; text-transform:uppercase;
+  transition:background .3s,color .3s,border-color .3s;
+}
+.add-product:hover{ color:var(--ink); background:var(--ember); border-color:var(--ember); }
+.order-summary{
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+  margin-top:28px; padding:24px 0; border-top:1px solid var(--line-soft);
+}
+.order-summary p{ margin:8px 0 0; color:var(--bone-dim); font-size:14px; }
+.order-total{ display:flex; flex-direction:column; gap:4px; color:var(--muted); font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+.order-total b{ color:var(--bone); font-size:20px; font-weight:400; letter-spacing:0; }
+.order-summary .cta{ margin:0; flex:0 0 auto; }
+.checkout-button:disabled{ opacity:.45; cursor:not-allowed; }
+.checkout-dialog{
+  width:min(620px,calc(100vw - 32px)); max-width:none; max-height:calc(100vh - 32px);
+  padding:0; border:1px solid var(--line); color:var(--bone); background:#101b11;
+  box-shadow:0 30px 100px rgba(0,0,0,.62); overflow:auto;
+}
+.checkout-dialog::backdrop{ background:rgba(2,5,3,.78); backdrop-filter:blur(8px); }
+.checkout-panel{ position:relative; padding:clamp(24px,5vw,42px); }
+.checkout-close{
+  position:absolute; top:16px; right:18px; width:38px; height:38px;
+  border:1px solid var(--line); border-radius:50%; color:var(--bone-dim); font-size:22px;
+}
+.checkout-close:hover{ color:var(--bone); border-color:var(--bone-dim); }
+.checkout-dialog h2{ max-width:12ch; margin:12px 42px 12px 0; font-size:clamp(30px,5vw,44px); }
+.checkout-note{
+  margin:18px 0 22px; padding:12px 14px; border-left:2px solid var(--ember);
+  background:rgba(246,185,78,.08); color:var(--bone-dim); font-size:12px; line-height:1.55;
+}
+.checkout-order{ padding:16px 0; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+.checkout-order ul{ display:grid; gap:9px; margin:0; padding:0; list-style:none; color:var(--bone-dim); font-size:13px; }
+.checkout-order li,.checkout-total{ display:flex; justify-content:space-between; gap:16px; }
+.checkout-order li b{ color:var(--bone); font-weight:400; white-space:nowrap; }
+.checkout-total{ margin-top:16px; color:var(--muted); font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+.checkout-total b{ color:var(--bone); font-size:19px; font-weight:400; letter-spacing:0; }
+.checkout-method-title{ margin:22px 0 10px; color:var(--bone-dim); font-size:10px; letter-spacing:.18em; text-transform:uppercase; }
+.checkout-options{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.payment-option{
+  position:relative; display:flex; min-height:72px; flex-direction:column; justify-content:center;
+  gap:4px; padding:12px; border:1px solid var(--line-soft); color:var(--bone-dim);
+  cursor:pointer; transition:border-color .25s,background .25s,color .25s;
+}
+.payment-option input{ position:absolute; width:1px; height:1px; opacity:0; }
+.payment-option:has(input:checked){ border-color:var(--ember); background:rgba(246,185,78,.08); color:var(--bone); }
+.payment-option:has(input:focus-visible){ outline:2px solid var(--bone); outline-offset:3px; }
+.payment-option b{ font-size:12px; font-weight:500; }
+.payment-option span{ color:var(--muted); font-size:9px; }
+.checkout-pay{ margin-top:22px; }
+.checkout-pay:disabled{ opacity:.65; cursor:wait; }
+.checkout-receipt[hidden],.checkout-form[hidden]{ display:none; }
+.checkout-receipt{ padding-top:12px; }
+.checkout-success-mark{
+  display:grid; width:52px; height:52px; place-items:center; margin-bottom:18px;
+  border:1px solid rgba(154,203,83,.5); border-radius:50%; color:var(--vermilion); font-size:25px;
+}
+.checkout-receipt p{ color:var(--bone-dim); font-size:13px; }
+.checkout-reference{
+  margin:22px 0; padding:16px; border:1px solid var(--line-soft);
+  color:var(--muted); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+}
+.checkout-reference b{ display:block; margin-top:6px; color:var(--bone); font-size:15px; letter-spacing:.08em; }
+.checkout-field{ display:grid; gap:7px; margin:18px 0 0; }
+.checkout-field label{ color:var(--bone-dim); font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
+.checkout-field input{
+  width:100%; min-height:46px; padding:11px 13px; border:1px solid var(--line);
+  border-radius:2px; outline:none; background:rgba(2,5,3,.38); color:var(--bone);
+  font:inherit; font-size:14px;
+}
+.checkout-field input:focus{ border-color:var(--ember); }
+.checkout-error{ margin:12px 0 0; color:#ffb3a5; font-size:12px; }
+.admin-dialog{
+  width:min(1040px,calc(100vw - 32px)); max-width:none; max-height:calc(100vh - 32px);
+  padding:0; border:1px solid var(--line); color:var(--bone); background:#101b11;
+  box-shadow:0 30px 100px rgba(0,0,0,.68); overflow:auto;
+}
+.admin-dialog::backdrop{ background:rgba(2,5,3,.82); backdrop-filter:blur(8px); }
+.admin-panel{ padding:clamp(20px,4vw,38px); }
+.admin-heading{ display:flex; align-items:flex-start; justify-content:space-between; gap:20px; }
+.admin-heading h2{ margin:8px 0 0; font-size:clamp(28px,4vw,42px); }
+.admin-heading p{ margin:8px 0 0; color:var(--muted); font-size:12px; }
+.admin-actions{ display:flex; align-items:center; gap:10px; flex:0 0 auto; }
+.admin-action{
+  padding:10px 13px; border:1px solid var(--line); color:var(--bone-dim);
+  font-size:9px; letter-spacing:.12em; text-transform:uppercase;
+}
+.admin-action:hover:not(:disabled){ border-color:var(--bone-dim); color:var(--bone); }
+.admin-action:disabled{ opacity:.4; cursor:not-allowed; }
+.admin-metrics{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:24px 0; }
+.admin-metric{ padding:15px 17px; border:1px solid var(--line-soft); background:rgba(2,5,3,.2); }
+.admin-metric span{ display:block; color:var(--muted); font-size:9px; letter-spacing:.15em; text-transform:uppercase; }
+.admin-metric b{ display:block; margin-top:8px; color:var(--bone); font-size:22px; font-weight:400; }
+.admin-data-note,.admin-live-status{ color:var(--bone-dim); font-size:11px; }
+.admin-data-note{ margin:0 0 18px; }
+.admin-live-status{ margin:10px 0 0; color:var(--muted); }
+.admin-history-wrap{ overflow:auto; border:1px solid var(--line-soft); }
+.admin-history{ width:100%; border-collapse:collapse; text-align:left; font-size:12px; }
+.admin-history th,.admin-history td{ padding:12px 13px; border-bottom:1px solid var(--line-soft); vertical-align:top; }
+.admin-history th{ color:var(--muted); font-size:9px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; }
+.admin-history td{ color:var(--bone-dim); text-transform:none; }
+.admin-history td b{ color:var(--bone); font-weight:500; }
+.admin-empty{ padding:24px 14px; color:var(--muted); text-align:center; }
+.admin-state{ white-space:nowrap; color:var(--ember)!important; font-size:9px; letter-spacing:.08em; text-transform:uppercase; }
+.location{
+  min-height:76svh; display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  align-items:center; gap:clamp(28px,6vw,90px);
+}
+.location-copy h2{ max-width:9ch; margin-top:18px; font-size:clamp(38px,5.2vw,76px); }
+.location-copy p{ max-width:38ch; margin:20px 0 0; }
+.location-copy .cta{ margin-top:30px; }
+.location-map{
+  position:relative; display:block; min-height:340px; aspect-ratio:16/10;
+  overflow:hidden; border:1px solid var(--line); background:#e9eee2;
+  box-shadow:0 28px 80px rgba(0,0,0,.32);
+}
+.location-map iframe{ width:100%; height:100%; min-height:340px; display:block; border:0; pointer-events:none; }
+.map-open{
+  position:absolute; right:12px; bottom:12px; padding:10px 14px; border-radius:999px;
+  background:var(--ink); color:var(--bone); font-size:10px; letter-spacing:.08em;
+}
 
 /* — footer */
 .foot{ position:relative; padding:clamp(50px,8vh,96px) var(--pad) clamp(26px,4vh,40px);
@@ -513,6 +650,28 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   .gate-stats{ flex-wrap:wrap; gap:20px 34px; }
   .foot-grid{ grid-template-columns:1fr; }
   .hero-cue{ display:none; }
+  .product-grid{ grid-template-columns:1fr; gap:14px; }
+  .product-card{ display:grid; grid-template-columns:minmax(110px,.72fr) minmax(0,1fr); align-items:stretch; }
+  .product-card{ grid-template-columns:minmax(92px,.62fr) minmax(0,1fr); }
+  .product-card > img{ height:100%; min-height:0; max-height:155px; aspect-ratio:1; }
+  .product-info{ padding:14px; }
+  .product-info h3{ font-size:18px; }
+  .product-info p{ min-height:0; margin:7px 0 10px; font-size:12px; }
+  .product-buy > b{ font-size:16px; }
+  .add-product{ padding:8px 10px; font-size:9px; }
+  .order-summary{ align-items:flex-start; flex-wrap:wrap; }
+  .order-summary .cta{ margin-left:auto; }
+  .checkout-options{ grid-template-columns:1fr; }
+  .payment-option{ min-height:58px; }
+  .admin-heading{ flex-direction:column; }
+  .admin-actions{ width:100%; justify-content:flex-end; }
+  .admin-metrics{ grid-template-columns:1fr; gap:8px; margin:18px 0; }
+  .admin-metric{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px; }
+  .admin-metric b{ margin-top:0; font-size:18px; }
+  .admin-history{ min-width:720px; }
+  .location{ min-height:0; grid-template-columns:1fr; gap:28px; }
+  .location-copy h2{ max-width:12ch; }
+  .location-map,.location-map iframe{ min-height:300px; }
 }
 /* ================================================== section layouts (B set)
    The six sections ship their B compositions — hero split, story spread,
@@ -598,7 +757,7 @@ body[data-layout-curriculum="b"] .les{
 }
 body[data-layout-curriculum="b"] .les:nth-child(-n+2){ grid-column:span 3; }
 body[data-layout-curriculum="b"] .les:nth-child(n+3){ grid-column:span 2; }
-body[data-layout-curriculum="b"] .les::before{ left:0; background:linear-gradient(145deg,rgba(224,35,28,.13),transparent 58%); }
+body[data-layout-curriculum="b"] .les::before{ left:0; background:linear-gradient(145deg,rgba(154,203,83,.15),transparent 58%); }
 body[data-layout-curriculum="b"] .les:hover{ padding-left:32px; }
 body[data-layout-curriculum="b"] .les h3{ font-size:clamp(20px,2vw,30px); }
 body[data-layout-curriculum="b"] .les p{ display:block; max-width:34ch; }
@@ -709,7 +868,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 /* The active chapter owns a bottom-anchored near plane. Its former stage is
    retained only long enough to dissolve into the next chapter's scene. */
 .fg.fg-active,.fg.fg-retiring{
-  position:fixed; left:0; right:0; top:auto; bottom:0; height:min(56svh,680px);
+  position:fixed; left:0; right:0; top:auto; bottom:0; height:min(46svh,560px);
   z-index:1; overflow:visible; pointer-events:none;
 }
 .fg.fg-active .fg-el{
@@ -743,46 +902,46 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
    left:0, not a negative offset — the plate is trimmed to its own artwork, so
    pulling it off-frame cuts the gate itself rather than trimming empty margin.
    Its left edge sits on the viewport's. */
-[data-fg="gate"] .fg-wall  { left:0; bottom:-30px; width:clamp(430px,47vw,780px); }
-[data-fg="gate"] .fg-pine  { right:-4%; bottom:-46px; width:clamp(190px,21vw,370px); }
-[data-fg="gate"] .fg-grass { left:3%;   bottom:-150px; width:clamp(420px,60vw,1050px); }
+[data-fg="gate"] .fg-wall  { left:0; bottom:-30px; width:clamp(320px,36vw,590px); }
+[data-fg="gate"] .fg-pine  { right:-4%; bottom:-46px; width:clamp(150px,17vw,290px); }
+[data-fg="gate"] .fg-grass { left:3%;   bottom:-120px; width:clamp(300px,43vw,760px); }
 
 /* — II · still gardens: sakura and maple sweep in from the two lower corners
      and carry their whole length, a lit lantern and a low bush hold the edges */
-[data-fg="pathways"] .fg-sakura { left:-6%;  bottom:-86px;  width:clamp(430px,50vw,880px); }
-[data-fg="pathways"] .fg-leaves { right:-6%; bottom:-62px;  width:clamp(330px,38vw,670px); }
-[data-fg="pathways"] .fg-lantern{ left:-1%;  bottom:-96px;  width:clamp(120px,13vw,215px); }
-[data-fg="pathways"] .fg-bush   { right:-4%; bottom:-38px;  width:clamp(250px,30vw,530px); }
+[data-fg="pathways"] .fg-sakura { left:-6%;  bottom:-70px;  width:clamp(320px,36vw,650px); }
+[data-fg="pathways"] .fg-leaves { right:-6%; bottom:-52px;  width:clamp(250px,28vw,500px); }
+[data-fg="pathways"] .fg-lantern{ left:-1%;  bottom:-76px;  width:clamp(100px,11vw,175px); }
+[data-fg="pathways"] .fg-bush   { right:-4%; bottom:-32px;  width:clamp(200px,24vw,420px); }
 /* the lantern is the one lit object in the library — it keeps its ember */
 [data-fg="pathways"] .fg-lantern > img{ filter:saturate(.96) brightness(1); }
 [data-fg="pathways"] .fg-leaves > img{ transform-origin:100% 40%; }
 
 /* — III · sacred craft: basalt and a low wall fragment bracket the atlas and
      a stand of grass ties them together, all three below the plate grid */
-[data-fg="lessons"] .fg-wall   { right:-8%; bottom:-78px; width:clamp(390px,50vw,870px); }
-[data-fg="lessons"] .fg-stones { left:-4%;  bottom:-48px; width:clamp(250px,30vw,530px); }
-[data-fg="lessons"] .fg-grass  { left:24%;  bottom:-84px; width:clamp(280px,33vw,580px); }
+[data-fg="lessons"] .fg-wall   { right:-8%; bottom:-62px; width:clamp(300px,38vw,650px); }
+[data-fg="lessons"] .fg-stones { left:-4%;  bottom:-40px; width:clamp(200px,23vw,410px); }
+[data-fg="lessons"] .fg-grass  { left:24%;  bottom:-65px; width:clamp(220px,28vw,480px); }
 
 /* — IV · afterlight: a far hill closes the horizon, the shrine ruins stand at
      the left of it, grass banks the right, one branch hangs into the corner */
-[data-fg="eternity"] .fg-hill   { left:-8%; width:min(150vh,116%); bottom:calc(-1 * min(20vh,15.5vw)); }
-[data-fg="eternity"] .fg-ruins  { left:-5%;  bottom:-32px; width:clamp(240px,28vw,500px); }
-[data-fg="eternity"] .fg-grass  { right:-7%; bottom:-60px; width:clamp(300px,37vw,670px); }
-[data-fg="eternity"] .fg-sakura { left:-15%; bottom:-70px; width:clamp(280px,33vw,580px); }
+[data-fg="eternity"] .fg-hill   { left:-8%; width:min(125vh,100%); bottom:calc(-1 * min(16vh,12vw)); }
+[data-fg="eternity"] .fg-ruins  { left:-5%;  bottom:-28px; width:clamp(190px,23vw,400px); }
+[data-fg="eternity"] .fg-grass  { right:-7%; bottom:-48px; width:clamp(240px,30vw,520px); }
+[data-fg="eternity"] .fg-sakura { left:-15%; bottom:-55px; width:clamp(220px,27vw,470px); }
 
 /* — colophon: one restrained planting along the lower edge, nothing above it */
-[data-fg="foot"] .fg-bush   { left:-6%;  bottom:-110px; width:clamp(230px,28vw,480px); }
-[data-fg="foot"] .fg-grass  { right:-5%; bottom:-98px;  width:clamp(255px,30vw,530px); }
-[data-fg="foot"] .fg-stones { left:36%;  bottom:-104px; width:clamp(190px,22vw,370px); }
+[data-fg="foot"] .fg-bush   { left:-6%;  bottom:-82px; width:clamp(180px,23vw,390px); }
+[data-fg="foot"] .fg-grass  { right:-5%; bottom:-74px; width:clamp(200px,25vw,430px); }
+[data-fg="foot"] .fg-stones { left:36%;  bottom:-78px; width:clamp(150px,18vw,300px); }
 
 @media (max-width:1080px){
   /* the columns have collapsed and the copy has taken the width back, so the
      framing layers step down rather than crowd it */
-  [data-fg="gate"] .fg-wall      { width:clamp(390px,42vw,600px); }
-  [data-fg="pathways"] .fg-sakura{ width:clamp(400px,46vw,660px); }
-  [data-fg="pathways"] .fg-leaves{ width:clamp(310px,35vw,500px); }
-  [data-fg="lessons"] .fg-wall   { width:clamp(360px,45vw,640px); }
-  [data-fg="eternity"] .fg-sakura{ width:clamp(260px,30vw,430px); }
+  [data-fg="gate"] .fg-wall      { width:clamp(300px,36vw,520px); }
+  [data-fg="pathways"] .fg-sakura{ width:clamp(300px,36vw,520px); }
+  [data-fg="pathways"] .fg-leaves{ width:clamp(240px,28vw,400px); }
+  [data-fg="lessons"] .fg-wall   { width:clamp(290px,36vw,500px); }
+  [data-fg="eternity"] .fg-sakura{ width:clamp(210px,25vw,360px); }
 }
 @media (max-width:820px){
   /* one or two anchors per section: the stacked cards, the atlas plates and
@@ -791,16 +950,16 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   [data-fg="gate"] .fg-pine, [data-fg="pathways"] .fg-sakura,
   [data-fg="pathways"] .fg-leaves, [data-fg="lessons"] .fg-wall,
   [data-fg="eternity"] .fg-sakura, [data-fg="foot"] .fg-stones{ display:none; }
-  [data-fg="gate"] .fg-wall     { left:-14%; bottom:-22px; width:min(82vw,440px); }
-  [data-fg="gate"] .fg-grass    { left:auto; right:-10%; bottom:-76px; width:min(94vw,530px); }
-  [data-fg="pathways"] .fg-lantern{ left:-4%;   bottom:-58px; width:clamp(80px,20vw,128px); }
-  [data-fg="pathways"] .fg-bush   { right:-10%; bottom:-38px; width:min(72vw,400px); }
-  [data-fg="lessons"] .fg-stones  { left:-8%; bottom:-34px; width:min(66vw,360px); }
-  [data-fg="lessons"] .fg-grass   { left:auto; right:-8%; bottom:-44px; width:min(70vw,380px); }
-  [data-fg="eternity"] .fg-ruins  { left:-8%;   bottom:-25px; width:min(54vw,300px); }
-  [data-fg="eternity"] .fg-grass  { right:-12%; bottom:-34px; width:min(80vw,440px); }
-  [data-fg="foot"] .fg-bush  { left:-12%;  bottom:-26px; width:min(68vw,340px); }
-  [data-fg="foot"] .fg-grass { right:-12%; bottom:-30px; width:min(74vw,380px); }
+  [data-fg="gate"] .fg-wall     { left:-10%; bottom:-20px; width:min(68vw,330px); }
+  [data-fg="gate"] .fg-grass    { left:auto; right:-8%; bottom:-56px; width:min(78vw,410px); }
+  [data-fg="pathways"] .fg-lantern{ left:-3%; bottom:-48px; width:clamp(72px,17vw,108px); }
+  [data-fg="pathways"] .fg-bush   { right:-8%; bottom:-30px; width:min(60vw,320px); }
+  [data-fg="lessons"] .fg-stones  { left:-6%; bottom:-28px; width:min(54vw,280px); }
+  [data-fg="lessons"] .fg-grass   { left:auto; right:-6%; bottom:-36px; width:min(58vw,310px); }
+  [data-fg="eternity"] .fg-ruins  { left:-6%; bottom:-20px; width:min(44vw,240px); }
+  [data-fg="eternity"] .fg-grass  { right:-8%; bottom:-28px; width:min(66vw,350px); }
+  [data-fg="foot"] .fg-bush  { left:-8%; bottom:-20px; width:min(56vw,290px); }
+  [data-fg="foot"] .fg-grass { right:-8%; bottom:-24px; width:min(60vw,310px); }
 }
 @media (prefers-reduced-motion:reduce){
   .fg-el--sway > img{ animation:none; }
@@ -896,14 +1055,14 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <div class="pre-in">
     <div class="pre-mark">
       <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <circle cx="22" cy="24" r="9.5" stroke="#e0231c" stroke-width="1.2"/>
-        <path d="M6 12h32M9.5 17h25M22 8v28" stroke="#dfe7e0" stroke-width="1.2"/>
+        <circle cx="22" cy="24" r="9.5" stroke="#9acb53" stroke-width="1.2"/>
+        <path d="M6 12h32M9.5 17h25M22 8v28" stroke="#eff3df" stroke-width="1.2"/>
       </svg>
     </div>
-    <div class="pre-jp jp">影の道</div>
+    <div class="pre-jp jp">SEGAR · PRINGSEWU</div>
     <div class="pre-bar"><i id="pre-fill"></i></div>
     <div class="pre-meta">
-      <span>Raising the mountain temple</span><b><span id="pre-pct">0</span>%</b>
+      <span>Menyiapkan jus buah segar</span><b><span id="pre-pct">0</span>%</b>
     </div>
   </div>
 </div>
@@ -912,17 +1071,18 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 <header class="nav" id="nav">
   <a class="brand" href="#top" data-cursor>
     <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-      <circle cx="22" cy="25" r="8.6" fill="#e0231c" fill-opacity=".9"/>
-      <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"/>
-      <path d="M14 35.5h16" stroke="#dfe7e0" stroke-width="1.2" stroke-opacity=".6"/>
+      <circle cx="22" cy="25" r="8.6" fill="#9acb53" fill-opacity=".9"/>
+      <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#eff3df" stroke-width="1.5"/>
+      <path d="M14 35.5h16" stroke="#eff3df" stroke-width="1.2" stroke-opacity=".6"/>
     </svg>
-    <span class="brand-tx"><b>KAGE</b><i>HIDDEN REALMS OF KYOTO</i></span>
+    <span class="brand-tx"><b>POKAT KOCOK</b><i>PRINGSEWU · SEGAR SETIAP HARI</i></span>
   </a>
   <nav class="nav-links" id="navlinks">
-    <a class="nav-link" href="#gate" data-cursor><span>Temples</span><span class="alt">伽藍</span></a>
-    <a class="nav-link" href="#pathways" data-cursor><span>Gardens</span><span class="alt">庭園</span></a>
-    <a class="nav-link" href="#lessons" data-cursor><span>Rituals</span><span class="alt">神事</span></a>
-    <a class="nav-link" href="#eternity" data-cursor><span>Afterlight</span><span class="alt">残光</span></a>
+    <a class="nav-link" href="#gate" data-cursor><span>Tentang</span><span class="alt">TOKO</span></a>
+    <a class="nav-link" href="#pathways" data-cursor><span>Menu</span><span class="alt">SEGAR</span></a>
+    <a class="nav-link" href="#produk" data-cursor><span>Pesan</span><span class="alt">BELI</span></a>
+    <a class="nav-link" href="#eternity" data-cursor><span>Lokasi</span><span class="alt">MAPS</span></a>
+    <button class="nav-link admin-link" type="button" data-open-admin><span>Admin</span><span class="alt">DEMO</span></button>
   </nav>
   <button class="nav-burger" aria-label="Menu" data-cursor><i></i><i></i></button>
 </header>
@@ -932,14 +1092,12 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 <!-- ============================================================ hero -->
 <section class="hero" id="hero" data-cam="0">
   <div class="hero-top">
-    <div class="eyebrow" data-rv="fade"><span class="dot"></span> Chapter 00 — The Hidden Gate</div>
+    <div class="eyebrow" data-rv="fade"><span class="dot"></span> Pokat Kocok Pringsewu · Jus Buah Segar</div>
     <h1 class="display h-hero">
-      <span class="mask-line"><span>Where stillness</span></span>
-      <span class="mask-line"><span>reveals the</span></span>
-      <span class="mask-line"><span>unseen.</span></span>
+      <span class="mask-line"><span>Segar buahnya,</span></span>
+      <span class="mask-line"><span>nikmat pokatnya.</span></span>
     </h1>
-    <p class="hero-sub body" data-rv="up">Enter Kyoto through its quiet thresholds, where ritual,
-      craft, and memory shape the path.</p>
+    <p class="hero-sub body" data-rv="up">Pokat kocok dan jus buah untuk menemani harimu. Mampir ke toko kami di Pringsewu.</p>
   </div>
 
   <div class="hero-spacer"></div>
@@ -948,201 +1106,284 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     <div class="hero-cue" data-rv="fade"><span>Scroll to enter</span><span class="track"><i></i></span></div>
     <div class="chapters" id="chips">
       <div class="chip" data-chip="0" data-rv="up" data-cursor><span class="num">01</span>
-        <span class="tx"><b>Thresholds</b><p>Discover the hidden gates that open on to deeper paths.</p></span></div>
+        <span class="tx"><b>Pokat Kocok</b><p>Lembut, dingin, dan pas untuk jeda segar.</p></span></div>
       <div class="chip" data-chip="1" data-rv="up" data-cursor><span class="num">02</span>
-        <span class="tx"><b>Still Gardens</b><p>Witness the courts where silence gently unfolds.</p></span></div>
+        <span class="tx"><b>Jus Buah</b><p>Pilihan rasa buah untuk menemani aktivitasmu.</p></span></div>
       <div class="chip" data-chip="2" data-rv="up" data-cursor><span class="num">03</span>
-        <span class="tx"><b>Sacred Craft</b><p>Embrace the hands and heritage that shape devotion.</p></span></div>
+        <span class="tx"><b>Harga Bersahabat</b><p>Menu pilihan mulai Rp6.000 sampai Rp8.000.</p></span></div>
       <div class="chip" data-chip="3" data-rv="up" data-cursor><span class="num">04</span>
-        <span class="tx"><b>Night Rituals</b><p>Explore the rites that awaken when the day is done.</p></span></div>
+        <span class="tx"><b>Mudah Dicari</b><p>Buka peta dan temukan toko jus kami di Pringsewu.</p></span></div>
     </div>
   </div>
 
-  <a class="peek" href="#pathways" data-view="3" data-rv="fade" data-cursor aria-label="Preview: Sanmon, before the bell">
+  <a class="peek" href="#pathways" data-view="3" data-rv="fade" data-cursor aria-label="Lihat pilihan jus buah">
     <!-- data-frame, or the live view is blitted over the whole anchor and
          runs on down behind the caption instead of stopping at the frame -->
     <span class="peek-fr" data-frame></span>
     <span class="peek-play"><svg viewBox="0 0 22 22" fill="none"><path d="M8 5.6 16.4 11 8 16.4z" fill="#dfe7e0"/></svg></span>
-    <span class="peek-cap"><b class="jp">山門</b><i>Sanmon — before the bell</i></span>
+    <span class="peek-cap"><b class="jp">POKAT</b><i>Segar dibuat untukmu</i></span>
   </a>
 
-  <div class="word-fb" aria-hidden="true">KAGE</div>
+  <div class="word-fb" aria-hidden="true">POKAT</div>
 
   <div class="hero-side" data-rv="up">
-    <span class="v jp">影の道</span>
+    <span class="v jp">SEGAR · PRINGSEWU</span>
   </div>
 </section>
 
 <!-- ============================================================ chapter I -->
 <section class="sec" id="gate" data-cam="1">
-  <!-- foreground: the wall arrives first, the pine at the edge, the grass last -->
+  <!-- Foreground fruit layers move at different rates as the page scrolls. -->
   <div class="fg" data-fg="gate" aria-hidden="true">
     <span class="fg-el fg-wall" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/temple-wall.webp" alt="" width="1536" height="884" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/avocado-cluster.svg" alt="" width="900" height="700" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-pine" data-fg-in="right">
-      <img src="secret-pathways-assets/foreground/png/pine-tree.webp" alt="" width="1024" height="1438" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/mango-sprig.svg" alt="" width="1000" height="780" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-grass" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/mint-sprig.svg" alt="" width="1000" height="720" loading="lazy" decoding="async">
     </span>
   </div>
   <div class="sec-head" data-rv="fade">
-    <span class="k"><b>01</b> — The Sanmon</span><span class="rule"></span><span class="k jp">山門</span>
+    <span class="k"><b>01</b> — Cerita Toko</span><span class="rule"></span><span class="k jp">PRINGSEWU</span>
   </div>
   <div class="gate-grid">
-    <h2 class="display h-sec" data-rv="up">Charred cypress, worn stone, one gate left open.</h2>
+    <h2 class="display h-sec" data-rv="up">Segelas kesegaran, dibuat untuk menemani harimu.</h2>
     <div class="gate-copy">
-      <p class="lead" data-rv="up">Kage begins where the city stops: a mountain gate of cedar burned black,
-        standing in its own weather. The soot is not decoration. It is how a board is taught to survive a
-        hundred rainy seasons, and the first thing this place asks you to understand.</p>
-      <p class="body" data-rv="up">Climb the worn steps and the worship hall lifts out of the mist, its paper
-        screens lit from inside like a lantern the size of a house. Above the eaves a vermilion moon holds
-        its place, patient, half hidden. Nothing here is in a hurry. Neither, for the next ninety minutes,
-        are you.</p>
+      <p class="lead" data-rv="up">Pokat Kocok Pringsewu menyajikan pilihan pokat kocok dan jus buah untuk kamu nikmati kapan saja. Pilih menu favoritmu, lalu mampir untuk membeli langsung di toko.</p>
+      <p class="body" data-rv="up">Mau yang creamy atau rasa buah yang segar? Lihat pilihan menu dan kisaran harga di bawah, lalu buka peta untuk menemukan lokasi kami.</p>
       <a class="arrowlink" href="#pathways" data-rv="fade" data-cursor>
-        <span>Cross the threshold</span>
+        <span>Lihat menu segar</span>
         <span class="ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
       </a>
     </div>
   </div>
   <div class="gate-stats" data-rv="up">
-    <div><b>05</b><span>Chapters</span></div>
-    <div><b>92</b><span>Minutes</span></div>
-    <div><b>1611</b><span>Hall raised</span></div>
-    <div><b>∞</b><span>Stillness</span></div>
+    <div><b>Rp6rb</b><span>Mulai dari</span></div>
+    <div><b>Rp8rb</b><span>Sampai</span></div>
+    <div><b>Buah</b><span>Pilihan menu</span></div>
+    <div><b>Segar</b><span>Teman harianmu</span></div>
   </div>
 </section>
 
 <!-- ============================================================ chapter II -->
 <section class="sec" id="pathways" data-cam="2">
-  <!-- foreground: the garden frames the mosaic from the sides and the two lower corners -->
+  <!-- Fruit and leaves frame the menu while the active scene continues to parallax. -->
   <div class="fg" data-fg="pathways" aria-hidden="true">
     <span class="fg-el fg-sakura fg-el--sway" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/sakura-branch.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/mango-sprig.svg" alt="" width="1000" height="780" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-leaves fg-el--sway" data-fg-in="right">
-      <img src="secret-pathways-assets/foreground/png/maple-leaves.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/citrus-cluster.svg" alt="" width="900" height="700" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-lantern" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/stone-lantern.webp" alt="" width="1024" height="1499" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/juice-glass.svg" alt="" width="600" height="900" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-bush" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/garden-bush.webp" alt="" width="1717" height="876" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/mint-sprig.svg" alt="" width="1000" height="720" loading="lazy" decoding="async">
     </span>
   </div>
   <div class="sec-head" data-rv="fade">
-    <span class="k"><b>02</b> — Still Gardens</span><span class="rule"></span><span class="k jp">庭園</span>
+    <span class="k"><b>02</b> — Menu Segar</span><span class="rule"></span><span class="k jp">PILIH FAVORIT</span>
   </div>
   <div class="cards" id="cards">
     <article class="card" data-rv="up" data-view="0" data-cursor>
       <div class="card-fr" data-frame>
                 <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
         <i class="glow" style="--gx:80.2%; --gy:23.9%; --gr:22%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,142,108,.50); --gc2:rgba(212,56,38,.24)"></i>
-        <div class="card-lab"><b>Approach</b><span class="jp">参道</span></div>
+        <div class="card-lab"><b>Pokat Kocok</b><span class="jp">Rp6.000+</span></div>
       </div>
-      <div class="card-meta"><span>The long climb</span><span>01 / 03</span></div>
+      <div class="card-meta"><span>Lembut dan dingin</span><span>01 / 03</span></div>
     </article>
     <article class="card" data-rv="up" data-view="1" data-cursor>
       <div class="card-fr" data-frame>
                 <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
         <i class="glow glow--flame" style="--gx:70.5%; --gy:47.2%; --gr:14%; --gt:3.7s; --gt2:5.3s; --gc1:rgba(255,198,124,.62); --gc2:rgba(226,118,40,.30)"></i>
-        <div class="card-lab"><b>Lanterns</b><span class="jp">灯籠</span></div>
+        <div class="card-lab"><b>Jus Buah</b><span class="jp">Rp6.000+</span></div>
       </div>
-      <div class="card-meta"><span>Lantern court</span><span>02 / 03</span></div>
+      <div class="card-meta"><span>Pilihan buah segar</span><span>02 / 03</span></div>
     </article>
     <article class="card" data-rv="up" data-view="2" data-cursor>
       <div class="card-fr" data-frame>
                 <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
         <i class="glow" style="--gx:48.0%; --gy:16.8%; --gr:20%; --gt:7.3s; --gt2:11.2s; --gc1:rgba(255,138,104,.52); --gc2:rgba(208,54,36,.24)"></i>
-        <div class="card-lab"><b>Moonwater</b><span class="jp">月影</span></div>
+        <div class="card-lab"><b>Jus Jeruk</b><span class="jp">Rp8.000</span></div>
       </div>
-      <div class="card-meta"><span>The wet court</span><span>03 / 03</span></div>
+      <div class="card-meta"><span>Segar dengan rasa citrus</span><span>03 / 03</span></div>
     </article>
   </div>
 </section>
 
-<!-- ============================================================ chapter III -->
-<section class="sec" id="lessons" data-cam="3">
-  <!-- foreground: a low periphery for the atlas — wall fragment, basalt, one stand of grass -->
+<!-- ============================================================ menu and orders -->
+<section class="sec" id="produk" data-cam="3">
   <div class="fg" data-fg="lessons" aria-hidden="true">
-    <span class="fg-el fg-wall fg-el--flip" data-fg-in="right">
-      <img src="secret-pathways-assets/foreground/png/temple-wall.webp" alt="" width="1536" height="884" loading="lazy" decoding="async">
+    <span class="fg-el fg-wall" data-fg-in="right">
+      <img src="secret-pathways-assets/juice/avocado-cluster.svg" alt="" width="900" height="700" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-stones" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/basalt-stones.webp" alt="" width="1536" height="996" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/citrus-cluster.svg" alt="" width="900" height="700" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-grass" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/mint-sprig.svg" alt="" width="1000" height="720" loading="lazy" decoding="async">
     </span>
   </div>
   <div class="sec-head" data-rv="fade">
-    <span class="k"><b>03</b> — Sacred Craft</span><span class="rule"></span><span class="k jp">手業</span>
+    <span class="k"><b>03</b> — Pilih dan Pesan</span><span class="rule"></span><span class="k jp">MENU</span>
   </div>
   <div class="cur-head">
-    <h2 class="display h-sec" data-rv="up">Five chapters. Ninety minutes. One quiet mind.</h2>
-    <p class="body-lg" data-rv="up">Each chapter is a walk, not a lecture. You arrive at the gate, climb the
-      steps, sit with the lantern, and leave with one thing worth keeping.</p>
+    <h2 class="display h-sec" data-rv="up">Temukan jus favoritmu.</h2>
+    <p class="body-lg" data-rv="up">Pilih menu dan coba checkout simulasi. Harga mulai Rp6.000 sampai Rp8.000; untuk membeli sungguhan, kunjungi toko kami di Pringsewu.</p>
   </div>
-  <div class="cur" id="cur">
-    <div class="les" data-les="0" data-cursor>
-      <span class="k">01</span>
-      <h3>The Hidden Gate<em class="jp">山門</em></h3>
-      <p>Why a gate is a sentence, and what you agree to when you walk under one.</p>
-      <span class="t">14 min</span><i class="bar"></i>
-    </div>
-    <div class="les" data-les="1" data-cursor>
-      <span class="k">02</span>
-      <h3>Borrowed Scenery<em class="jp">借景</em></h3>
-      <p>Shakkei: composing with a mountain you will never own.</p>
-      <span class="t">18 min</span><i class="bar"></i>
-    </div>
-    <div class="les" data-les="2" data-cursor>
-      <span class="k">03</span>
-      <h3>Charred Cypress<em class="jp">焼杉</em></h3>
-      <p>Yakisugi: burning a board black so the weather will let it live.</p>
-      <span class="t">21 min</span><i class="bar"></i>
-    </div>
-    <div class="les" data-les="3" data-cursor>
-      <span class="k">04</span>
-      <h3>Lantern Light<em class="jp">灯籠</em></h3>
-      <p>How a single ember decides the scale of everything around it.</p>
-      <span class="t">17 min</span><i class="bar"></i>
-    </div>
-    <div class="les" data-les="4" data-cursor>
-      <span class="k">05</span>
-      <h3>The Vermilion Moon<em class="jp">朱月</em></h3>
-      <p>Why the moon burns red over the valley, and what the garden does with it.</p>
-      <span class="t">22 min</span><i class="bar"></i>
-    </div>
+  <div class="product-grid" id="products">
+    <article class="product-card" data-rv="up">
+      <img src="secret-pathways-assets/generated/pokat-avocado.jpg" alt="Segelas minuman buah dengan potongan alpukat dan mangga" loading="lazy" decoding="async">
+      <div class="product-info">
+        <span class="product-kicker">01 / POKAT</span>
+        <h3>Pokat Kocok</h3>
+        <p>Tekstur lembut pokat untuk teman santaimu.</p>
+        <div class="product-buy"><b>Rp8.000</b><button type="button" class="add-product" data-add="Pokat Kocok" data-price="8000">Tambah</button></div>
+      </div>
+    </article>
+    <article class="product-card" data-rv="up">
+      <img src="secret-pathways-assets/generated/pokat-mix.jpg" alt="Pilihan smoothie buah dalam beberapa warna" loading="lazy" decoding="async">
+      <div class="product-info">
+        <span class="product-kicker">02 / BUAH</span>
+        <h3>Jus Buah Campur</h3>
+        <p>Pilihan rasa buah yang segar dan berwarna.</p>
+        <div class="product-buy"><b>Rp8.000</b><button type="button" class="add-product" data-add="Jus Buah Campur" data-price="8000">Tambah</button></div>
+      </div>
+    </article>
+    <article class="product-card" data-rv="up">
+      <img src="secret-pathways-assets/generated/pokat-orange.jpg" alt="Segelas jus jeruk dengan irisan jeruk segar" loading="lazy" decoding="async">
+      <div class="product-info">
+        <span class="product-kicker">03 / JERUK</span>
+        <h3>Jus Jeruk</h3>
+        <p>Rasa citrus yang pas untuk melepas dahaga.</p>
+        <div class="product-buy"><b>Rp6.000</b><button type="button" class="add-product" data-add="Jus Jeruk" data-price="6000">Tambah</button></div>
+      </div>
+    </article>
   </div>
+  <div class="order-summary" data-rv="fade">
+    <div>
+      <span class="product-kicker">PESANANMU</span>
+      <p id="cart-summary" aria-live="polite">Belum ada menu dipilih.</p>
+    </div>
+    <div class="order-total"><span>Total pilihan</span><b id="cart-total">Rp0</b></div>
+    <button class="cta checkout-button" id="checkout-button" type="button" disabled>
+      <i></i><span>Lanjut pembayaran</span>
+    </button>
+    <a class="cta" href="https://maps.app.goo.gl/X7PqdUQp4zSqjcEY8" target="_blank" rel="noopener noreferrer" data-cursor>
+      <i></i><span>Kunjungi toko</span>
+      <svg viewBox="0 0 14 14" fill="none" width="13" height="13"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg>
+    </a>
+  </div>
+  <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+    <div class="checkout-panel">
+      <button class="checkout-close" type="button" data-checkout-close aria-label="Tutup checkout">×</button>
+      <div class="checkout-form" id="checkout-form">
+        <span class="product-kicker">CHECKOUT / DEMO</span>
+        <h2 class="display" id="checkout-title">Selesaikan pesananmu.</h2>
+        <p class="checkout-note">Mode simulasi: tampilannya untuk demo, tidak ada uang yang ditagih dan tidak ada transaksi sungguhan.</p>
+        <div class="checkout-field">
+          <label for="checkout-buyer">Nama pembeli</label>
+          <input id="checkout-buyer" name="buyer" type="text" maxlength="60" autocomplete="name" required placeholder="Masukkan nama">
+        </div>
+        <div class="checkout-order">
+          <ul id="checkout-items"></ul>
+          <div class="checkout-total"><span>Total pembayaran</span><b id="checkout-grand-total">Rp0</b></div>
+        </div>
+        <p class="checkout-method-title">Pilih metode pembayaran demo</p>
+        <div class="checkout-options" role="radiogroup" aria-label="Metode pembayaran demo">
+          <label class="payment-option">
+            <input type="radio" name="payment-method" value="QRIS" checked>
+            <b>QRIS</b><span>Simulasi</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment-method" value="E-wallet">
+            <b>E-wallet</b><span>Simulasi</span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment-method" value="Transfer bank">
+            <b>Transfer bank</b><span>Simulasi</span>
+          </label>
+        </div>
+        <button class="cta checkout-pay" id="checkout-pay" type="button">
+          <i></i><span id="checkout-pay-label">Simulasikan pembayaran</span>
+        </button>
+        <p class="checkout-error" id="checkout-error" role="alert" hidden></p>
+      </div>
+      <div class="checkout-receipt" id="checkout-receipt" role="status" aria-live="polite" hidden>
+        <span class="checkout-success-mark" aria-hidden="true">✓</span>
+        <span class="product-kicker">DEMO / SELESAI</span>
+        <h2 class="display">Pembayaran simulasi berhasil.</h2>
+        <p>Pesanan demo tercatat. Tidak ada pembayaran sungguhan yang diproses.</p>
+        <div class="checkout-reference">Nomor pesanan demo<b id="checkout-reference"></b></div>
+        <p id="checkout-receipt-details"></p>
+        <button class="cta" type="button" data-checkout-close><i></i><span>Selesai</span></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="admin-dialog" id="admin-dialog" aria-labelledby="admin-title">
+    <div class="admin-panel">
+      <div class="admin-heading">
+        <div>
+          <span class="product-kicker">DASHBOARD / DEMO</span>
+          <h2 class="display" id="admin-title">Pantau pesanan.</h2>
+          <p>Riwayat checkout simulasi yang tersimpan di browser ini.</p>
+        </div>
+        <div class="admin-actions">
+          <button class="admin-action" id="admin-clear" type="button" disabled>Hapus riwayat</button>
+          <button class="checkout-close" type="button" data-admin-close aria-label="Tutup panel admin">×</button>
+        </div>
+      </div>
+      <div class="admin-metrics">
+        <div class="admin-metric"><span>Pesanan demo</span><b id="admin-order-count">0</b></div>
+        <div class="admin-metric"><span>Total nilai demo</span><b id="admin-order-total">Rp0</b></div>
+        <div class="admin-metric"><span>Status pembayaran</span><b>Simulasi</b></div>
+      </div>
+      <p class="admin-data-note">Tidak ada data yang dikirim ke server. Nama dan pesanan hanya tersimpan di browser ini; gunakan nama demo/alias, terutama pada perangkat bersama.</p>
+      <div class="admin-history-wrap">
+        <table class="admin-history">
+          <thead><tr><th>Waktu</th><th>No. order</th><th>Pembeli</th><th>Pesanan</th><th>Metode</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody id="admin-history-body"></tbody>
+        </table>
+        <div class="admin-empty" id="admin-empty">Belum ada transaksi simulasi.</div>
+      </div>
+      <p class="admin-live-status" id="admin-live-status" role="status" aria-live="polite">Demo lokal · pembaruan otomatis pada tab browser ini.</p>
+    </div>
+  </dialog>
 </section>
 
-<!-- ============================================================ chapter IV -->
-<section class="sec fin" id="eternity" data-cam="4">
-  <!-- foreground: the closing horizon: hill, ruins, grass, and the last branch -->
+<!-- ============================================================ location -->
+<section class="sec location" id="eternity" data-cam="4">
   <div class="fg" data-fg="eternity" aria-hidden="true">
     <span class="fg-el fg-hill" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/hill.webp" alt="" width="1774" height="887" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/mint-sprig.svg" alt="" width="1000" height="720" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-ruins" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/shrine-ruins.webp" alt="" width="1536" height="1001" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/juice-glass.svg" alt="" width="600" height="900" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-grass" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/avocado-cluster.svg" alt="" width="900" height="700" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-sakura" data-fg-in="left">
-      <img src="secret-pathways-assets/foreground/png/sakura-branch.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/citrus-cluster.svg" alt="" width="900" height="700" loading="lazy" decoding="async">
     </span>
   </div>
-  <div class="eyebrow" data-rv="fade">Chapter 04 — Afterlight</div>
-  <h2 class="display" data-rv="up">Afterlight</h2>
-  <p class="body-lg" data-rv="up">The gate does not close behind you. Take the walk whenever the noise
-    gets loud — it is always the same path, and never the same light.</p>
-  <a class="cta" href="#top" data-rv="fade" data-cursor>
-    <i></i><span>Begin the walk</span>
-    <svg viewBox="0 0 14 14" fill="none" width="13" height="13"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg>
-  </a>
+  <div class="location-copy" data-rv="up">
+    <div class="eyebrow">04 — Mampir ke Toko</div>
+    <h2 class="display h-sec">Pokat Kocok Pringsewu.</h2>
+    <p class="body-lg">Sudah pilih jus favorit? Temukan lokasi toko lewat peta dan mampir untuk membeli langsung.</p>
+    <a class="cta" href="https://maps.app.goo.gl/X7PqdUQp4zSqjcEY8" target="_blank" rel="noopener noreferrer" data-cursor>
+      <i></i><span>Buka petunjuk arah</span>
+      <svg viewBox="0 0 14 14" fill="none" width="13" height="13"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg>
+    </a>
+  </div>
+  <div class="location-map">
+    <iframe src="https://www.google.com/maps?q=-5.362511%2C104.981805&amp;z=16&amp;output=embed" title="Peta lokasi Pokat Kocok Pringsewu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+    <a class="map-open" href="https://maps.app.goo.gl/X7PqdUQp4zSqjcEY8" target="_blank" rel="noopener noreferrer">Buka di Google Maps ↗</a>
+  </div>
 </section>
 
 <!-- ============================================================ footer -->
@@ -1150,46 +1391,45 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <!-- foreground: one planting along the lower edge of the colophon -->
   <div class="fg" data-fg="foot" aria-hidden="true">
     <span class="fg-el fg-bush" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/garden-bush.webp" alt="" width="1717" height="876" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/mint-sprig.svg" alt="" width="1000" height="720" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-grass" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/avocado-cluster.svg" alt="" width="900" height="700" loading="lazy" decoding="async">
     </span>
     <span class="fg-el fg-stones" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/basalt-stones.webp" alt="" width="1536" height="996" loading="lazy" decoding="async">
+      <img src="secret-pathways-assets/juice/citrus-cluster.svg" alt="" width="900" height="700" loading="lazy" decoding="async">
     </span>
   </div>
   <div class="foot-grid">
     <div class="foot-brand">
       <svg viewBox="0 0 44 44" fill="none" width="34" height="34" aria-hidden="true">
-        <circle cx="22" cy="25" r="8.6" fill="#e0231c" fill-opacity=".9"/>
+        <circle cx="22" cy="25" r="8.6" fill="#9acb53" fill-opacity=".9"/>
         <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"/>
       </svg>
-      <p>A five-chapter night walk through a Kyoto mountain temple. Three illustrated garden field notes
-        sit inside a live Three.js sanctuary.</p>
+      <p>Pokat Kocok Pringsewu menyajikan pokat kocok dan pilihan jus buah. Harga menu mulai Rp6.000 sampai Rp8.000.</p>
     </div>
     <div><h4>Chapters</h4><ul>
-      <li><a href="#gate" data-cursor>The Sanmon</a></li>
-      <li><a href="#pathways" data-cursor>Still Gardens</a></li>
-      <li><a href="#lessons" data-cursor>Sacred Craft</a></li>
-      <li><a href="#eternity" data-cursor>Afterlight</a></li>
+      <li><a href="#gate" data-cursor>Tentang toko</a></li>
+      <li><a href="#pathways" data-cursor>Menu segar</a></li>
+      <li><a href="#produk" data-cursor>Pesan jus</a></li>
+      <li><a href="#eternity" data-cursor>Lokasi</a></li>
     </ul></div>
-    <div><h4>Practice</h4><ul>
-      <li><a href="#lessons" data-cursor>Borrowed scenery</a></li>
-      <li><a href="#lessons" data-cursor>Lantern light</a></li>
-      <li><a href="#lessons" data-cursor>Charred cypress</a></li>
-      <li><a href="#lessons" data-cursor>Raked gravel</a></li>
+    <div><h4>Pilihan Menu</h4><ul>
+      <li><a href="#produk" data-cursor>Pokat kocok</a></li>
+      <li><a href="#produk" data-cursor>Jus buah campur</a></li>
+      <li><a href="#produk" data-cursor>Jus jeruk</a></li>
+      <li><a href="#produk" data-cursor>Mulai Rp6.000</a></li>
     </ul></div>
-    <div><h4>Elsewhere</h4><ul>
-      <li><a href="#top" data-cursor>Journal</a></li>
-      <li><a href="#top" data-cursor>Field notes</a></li>
-      <li><a href="#top" data-cursor>Colophon</a></li>
+    <div><h4>Temukan Kami</h4><ul>
+      <li><a href="https://maps.app.goo.gl/X7PqdUQp4zSqjcEY8" target="_blank" rel="noopener noreferrer" data-cursor>Google Maps</a></li>
+      <li><a href="#eternity" data-cursor>Pringsewu</a></li>
+      <li><a href="#top" data-cursor>Kembali ke atas</a></li>
     </ul></div>
   </div>
   <div class="foot-base">
-    <span>© 2026 Kage — Kage no Michi</span>
-    <span class="jp">静けさは一つの技である</span>
-    <span>WebGL · Onest · Kyoto</span>
+    <span>© 2026 Pokat Kocok Pringsewu</span>
+    <span class="jp">Segar setiap hari</span>
+    <span>Jus buah · Pringsewu</span>
   </div>
 </footer>
 
@@ -1205,7 +1445,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 <script src="secret-pathways-assets/three.min.js"></script>
 <script>
 /* =====================================================================
-   KAGE — a live Kyoto mountain temple, after dark.
+   POKAT KOCOK PRINGSEWU — a live fruit-shop scene.
    Everything on this page is generated at runtime: no photographs,
    no video, no external assets beyond three.js and two subset fonts.
    ===================================================================== */
@@ -1766,16 +2006,16 @@ function texLeaf() {
 function texSky() {
   const W = 512, H = 512, c = cvs(W, H), x = c.getContext('2d');
   const g = x.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, 'rgb(6,10,15)');    g.addColorStop(.34, 'rgb(13,22,31)');
-  g.addColorStop(.66, 'rgb(17,26,34)'); g.addColorStop(.88, 'rgb(24,35,42)');
-  g.addColorStop(1, 'rgb(14,22,28)');
+  g.addColorStop(0, 'rgb(9,20,13)');    g.addColorStop(.34, 'rgb(18,37,22)');
+  g.addColorStop(.66, 'rgb(31,53,28)'); g.addColorStop(.88, 'rgb(49,69,34)');
+  g.addColorStop(1, 'rgb(31,48,25)');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   /* cloud, and a low warm bloom off the valley behind the ridge */
   x.globalAlpha = .34; x.globalCompositeOperation = 'overlay';
   x.drawImage(fbmCanvas(W, H, 313, 5, 3, .9), 0, 0);
   x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
   const wg = x.createRadialGradient(W * .68, H * .95, 4, W * .68, H * .95, W * .44);
-  wg.addColorStop(0, 'rgba(150,66,26,.30)'); wg.addColorStop(.5, 'rgba(96,44,22,.12)');
+  wg.addColorStop(0, 'rgba(179,143,54,.24)'); wg.addColorStop(.5, 'rgba(88,113,42,.12)');
   wg.addColorStop(1, 'rgba(0,0,0,0)');
   x.fillStyle = wg; x.fillRect(0, 0, W, H);
   /* a scatter of stars, faint enough to survive the bloom */
@@ -2286,7 +2526,7 @@ function initGL() {
   renderer.outputEncoding = WANT_POST ? THREE.LinearEncoding : THREE.sRGBEncoding;
   renderer.toneMapping = WANT_POST ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
-  renderer.setClearColor(0x05070a, 1);
+  renderer.setClearColor(0x07110a, 1);
   if (WANT_SHADOW) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
   maxAniso = renderer.capabilities.getMaxAnisotropy();
   scene = new THREE.Scene();
@@ -2296,8 +2536,8 @@ function initGL() {
      moved the hall by 0.18 of a luminance unit, the fog colour moves it
      properly. And it reaches by distance, so the foreground does not
      follow it down. */
-  scene.fog = new THREE.FogExp2(0x050a0e, 0.0168);
-  scene.background = new THREE.Color(0x060a0d);
+  scene.fog = new THREE.FogExp2(0x142714, 0.009);
+  scene.background = new THREE.Color(0x102015);
   camera = new THREE.PerspectiveCamera(36, vpW() / vpH(), .35, 220);
   scene.add(camera);
 }
@@ -2484,7 +2724,7 @@ const STEPS     = 40;
 const STAIR_Z0  = -11.0;          /* the bottom riser                        */
 const STAIR_RUN = .55;            /* → the flight tops out at z = −33        */
 const STAIR_W   = 8.4;
-const TEMPLE_Z  = -44;            /* the hall's centre line                   */
+const TEMPLE_Z  = -24;            /* the shop front                           */
 
 function buildShell() {
   const wallT = texWall();
@@ -2703,11 +2943,151 @@ function buildTemple() {
   mist.position.set(0, F - 1.4, TEMPLE_Z + 10); mist.renderOrder = 2; scene.add(mist);
 }
 
+function buildMarketShell() {
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(360, 190),
+    new THREE.MeshBasicMaterial({ color: hdr(.78, .88, .66), map: tx(texSky()),
+      depthWrite: false, fog: false, toneMapped: false }));
+  sky.position.set(0, 62, -108); sky.renderOrder = 0; scene.add(sky);
+  WORLD.sky = sky;
+
+  const ridgeMap = tx(texRidge(), { wrap: THREE.RepeatWrapping, repeat: [1.7, 1] });
+  [[-90, 13, 300, 26, 0], [-63, 9.5, 210, 19, 16]].forEach((r, i) => {
+    const ridge = new THREE.Mesh(new THREE.PlaneGeometry(r[2], r[3]),
+      new THREE.MeshBasicMaterial({ map: i ? tx(texRidge()) : ridgeMap, transparent: true,
+        color: i ? 0x203820 : 0x142913, depthWrite: false, fog: false }));
+    ridge.position.set(r[4], r[1], r[0]); ridge.renderOrder = 1; scene.add(ridge);
+  });
+
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0x2d4228, roughness: .88 });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(150, 150), floorMat);
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -.05, -18); floor.receiveShadow = true;
+  scene.add(floor);
+  WORLD.floor = floor; WORLD.floorMat = floorMat;
+
+  const path = new THREE.Mesh(new THREE.PlaneGeometry(13, 90),
+    new THREE.MeshStandardMaterial({ color: 0x746543, roughness: .95 }));
+  path.rotation.x = -Math.PI / 2; path.position.set(0, .005, -30); path.receiveShadow = true; scene.add(path);
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(22, .28, 15),
+    new THREE.MeshStandardMaterial({ color: 0x574831, roughness: .9 }));
+  pad.position.set(0, .14, TEMPLE_Z); pad.receiveShadow = true; pad.castShadow = true; scene.add(pad);
+}
+
+function buildJuiceShop() {
+  const g = new THREE.Group();
+  const green = new THREE.MeshStandardMaterial({ color: 0x315b36, roughness: .72 });
+  const deepGreen = new THREE.MeshStandardMaterial({ color: 0x142d1c, roughness: .82 });
+  const cream = new THREE.MeshStandardMaterial({ color: 0xe7e6bc, roughness: .64 });
+  const yellow = new THREE.MeshStandardMaterial({ color: 0xf3bd4d, roughness: .55 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0xe7f6df, roughness: .12, transmission: .72, transparent: true, opacity: .48 });
+  const juiceMaterials = [
+    new THREE.MeshStandardMaterial({ color: 0x9dc24f, roughness: .38 }),
+    new THREE.MeshStandardMaterial({ color: 0xf0a33c, roughness: .4 }),
+    new THREE.MeshStandardMaterial({ color: 0xe6b84a, roughness: .4 })
+  ];
+  const box = (w, h, d, material, x, y, z) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    mesh.position.set(x, y, z); mesh.castShadow = true; mesh.receiveShadow = true; g.add(mesh);
+    return mesh;
+  };
+  const body = box(14, 5.2, 3.8, green, 0, 2.9, TEMPLE_Z);
+  body.material = green;
+  box(10.4, 2.8, .16, deepGreen, 0, 4.2, TEMPLE_Z + 1.95);
+  box(.22, 3.05, .28, cream, -5.42, 4.2, TEMPLE_Z + 2.1);
+  box(.22, 3.05, .28, cream, 5.42, 4.2, TEMPLE_Z + 2.1);
+  box(10.9, .22, .28, cream, 0, 5.76, TEMPLE_Z + 2.1);
+  box(14.8, .42, 5.2, cream, 0, 6.05, TEMPLE_Z - .15);
+  for (let i = 0; i < 10; i++) {
+    box(1.48, .46, 5.25, i % 2 ? yellow : green, -6.66 + i * 1.48, 6.49, TEMPLE_Z - .15);
+  }
+  box(15.1, .34, 5.45, deepGreen, 0, 6.88, TEMPLE_Z - .15);
+  box(14.8, 1.16, 1.9, green, 0, 1.05, TEMPLE_Z + 2.2);
+  box(15.2, .3, 2.3, cream, 0, 1.78, TEMPLE_Z + 2.15);
+
+  const signCanvas = cvs(1024, 220), sx = signCanvas.getContext('2d');
+  sx.fillStyle = '#f0f3db'; sx.fillRect(0, 0, 1024, 220);
+  sx.fillStyle = '#24452b'; sx.textAlign = 'center'; sx.textBaseline = 'middle';
+  sx.font = '700 82px Onest, sans-serif'; sx.fillText('POKAT KOCOK', 512, 88);
+  sx.font = '500 34px Onest, sans-serif'; sx.letterSpacing = '13px'; sx.fillText('PRINGSEWU', 512, 170);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(8.7, 1.86),
+    new THREE.MeshBasicMaterial({ map: tx(signCanvas), toneMapped: false }));
+  sign.position.set(0, 8.15, TEMPLE_Z + 2.08); g.add(sign);
+
+  const straw = new THREE.MeshStandardMaterial({ color: 0xf4efe0, roughness: .4 });
+  [-3.6, 0, 3.6].forEach((x, i) => {
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(.56, .42, 1.45, 28, 1, true), glass);
+    cup.position.set(x, 2.72, TEMPLE_Z + 2.05); g.add(cup);
+    const drink = new THREE.Mesh(new THREE.CylinderGeometry(.43, .36, 1.12, 24), juiceMaterials[i]);
+    drink.position.set(x, 2.55, TEMPLE_Z + 2.05); g.add(drink);
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(.57, .57, .12, 28), cream);
+    top.position.set(x, 3.48, TEMPLE_Z + 2.05); g.add(top);
+    const strawMesh = new THREE.Mesh(new THREE.CylinderGeometry(.055, .055, 1.18, 10), straw);
+    strawMesh.position.set(x + .18, 4.05, TEMPLE_Z + 2.08); strawMesh.rotation.z = -.16; g.add(strawMesh);
+  });
+
+  const avocado = new THREE.MeshStandardMaterial({ color: 0x4e8d43, roughness: .48 });
+  const flesh = new THREE.MeshStandardMaterial({ color: 0xd5e77a, roughness: .55 });
+  const pit = new THREE.MeshStandardMaterial({ color: 0x704526, roughness: .58 });
+  [-5.3, 5.35].forEach((x, i) => {
+    const fruit = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), avocado);
+    fruit.scale.set(1.1, .72, .62); fruit.position.set(x, 2.15, TEMPLE_Z + 2.4); fruit.rotation.z = i ? -.2 : .2; g.add(fruit);
+    const half = new THREE.Mesh(new THREE.SphereGeometry(.68, 24, 16), flesh);
+    half.scale.set(1, .78, .25); half.position.set(x + (i ? -.5 : .5), 2.42, TEMPLE_Z + 2.8); g.add(half);
+    const seed = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 12), pit);
+    seed.position.set(x + (i ? -.5 : .5), 2.35, TEMPLE_Z + 3.02); g.add(seed);
+  });
+
+  scene.add(g); WORLD.temple = g; WORLD.templeTop = 9;
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(24, 13),
+    new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(180,224,91,.56)', 'rgba(248,177,57,.22)')),
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .3 }));
+  halo.position.set(0, 4.1, TEMPLE_Z + 5.5); halo.renderOrder = 2; scene.add(halo); WORLD.hallHalo = halo;
+  const light = new THREE.PointLight(0xffc15d, 3.4, 34, 2);
+  light.position.set(0, 6.4, TEMPLE_Z + 8); scene.add(light); WORLD.hallLight = light;
+}
+
+function buildCitrus() {
+  const orange = new THREE.Mesh(new THREE.SphereGeometry(2.15, 32, 24),
+    new THREE.MeshStandardMaterial({ color: 0xf29a32, roughness: .42 }));
+  orange.scale.set(1, .88, .7); orange.position.set(14, 11, -42); scene.add(orange); WORLD.moon = orange;
+  const leaf = new THREE.Mesh(new THREE.SphereGeometry(.8, 18, 12),
+    new THREE.MeshStandardMaterial({ color: 0x73a84c, roughness: .6 }));
+  leaf.scale.set(1.8, .35, .45); leaf.position.set(13.45, 12.8, -42); leaf.rotation.z = .5; scene.add(leaf);
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(17, 17),
+    new THREE.MeshBasicMaterial({ map: tx(texGlow('rgba(255,196,86,.48)', 'rgba(202,132,42,.16)')),
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: .38 }));
+  halo.position.set(14, 11, -42.4); scene.add(halo); WORLD.moonHalo = halo;
+  WORLD.moonFruit = orange;
+}
+
+function buildProduceForeground() {
+  const avocadoMat = new THREE.MeshStandardMaterial({ color: 0x527f38, roughness: .48 });
+  const limeMat = new THREE.MeshStandardMaterial({ color: 0x9abd4c, roughness: .5 });
+  const orangeMat = new THREE.MeshStandardMaterial({ color: 0xe88d31, roughness: .44 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x538b42, roughness: .58 });
+  const fruitRows = [
+    [-7.3, .7, 2.8, 2.4, 1.35, 1.2, avocadoMat],
+    [7.6, .65, 1.9, 2.2, 1.25, 1.1, orangeMat],
+    [-4.7, .52, 4.7, 1.7, 1.0, .9, limeMat],
+    [4.8, .58, 4.6, 1.8, 1.1, .95, avocadoMat]
+  ];
+  WORLD.fg = [];
+  fruitRows.forEach((f, i) => {
+    const fruit = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), f[6]);
+    fruit.position.set(f[0], f[1], f[2]); fruit.scale.set(f[3], f[4], f[5]);
+    fruit.rotation.z = (i % 2 ? -1 : 1) * .18; fruit.castShadow = true; fruit.receiveShadow = true;
+    fruit.renderOrder = 20 + i; fruit.name = 'marketFruit' + i; scene.add(fruit); WORLD.fg.push(fruit);
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(.62, 16, 10), leafMat);
+    leaf.position.set(f[0] + (i % 2 ? -.35 : .35), f[1] + f[4] * .86, f[2]);
+    leaf.scale.set(1.7, .24, .38); leaf.rotation.z = i % 2 ? -.42 : .42;
+    leaf.renderOrder = 21 + i; leaf.name = 'marketLeaf' + i; scene.add(leaf); WORLD.fg.push(leaf);
+  });
+}
+
 /* --------------------------------------------------- the vermilion moon
    Hung well behind the hall so the roof crosses its lower left — near
    enough to the ridge to sit in the mist, far enough that it never moves
    against the buildings when the rig drifts.                             */
-const MOON = { x: 17.9, y: 31.9, z: -72, r: 8.6 };
+const MOON = { x: 14, y: 11, z: -42, r: 2.15 };
 function buildMoon() {
   const disc = new THREE.Mesh(new THREE.PlaneGeometry(MOON.r * 2, MOON.r * 2),
     /* The whole blood-moon grade lives here, on a near-neutral albedo. The
@@ -3026,7 +3406,7 @@ function buildWordmark() {
   const m = cvs(4, 4).getContext('2d');
   m.font = '600 ' + SZ + 'px Wordmark, sans-serif';
   m.textBaseline = 'alphabetic'; m.textAlign = 'left';
-  const word = 'KAGE', gl = [];
+  const word = 'POKAT', gl = [];
   let pen = 0, ascMax = 0, descMax = 0, xMin = 1e9, xMax = -1e9;
   for (const ch of word) {
     const t = m.measureText(ch);
@@ -3190,10 +3570,8 @@ function buildLeafFall() {
   const N = LOW ? 110 : 260;
   const mat = new THREE.MeshStandardMaterial({
     map: tx(texLeaf()), alphaTest: .42, side: THREE.DoubleSide,
-    color: 0x40080a, roughness: .84, metalness: 0,
-    /* green and blue driven to nothing: the composite tone-maps at the end,
-       and an emissive red with any green in it comes back out of that pink */
-    emissive: 0x780200, emissiveIntensity: .72
+    color: 0x6a9143, roughness: .84, metalness: 0,
+    emissive: 0x18240d, emissiveIntensity: .16
   });
   const inst = new THREE.InstancedMesh(new THREE.PlaneGeometry(.40, .40), mat, N);
   inst.frustumCulled = false; inst.renderOrder = 5;
@@ -3875,11 +4253,10 @@ function buildCardCloth() {
 }
 
 function buildLights() {
-  scene.add(new THREE.HemisphereLight(0x53838f, 0x060a08, .13));
-
-  const key = new THREE.DirectionalLight(0xb6dbe4, 1.22);
-  key.position.set(2.6, 21, 2.5);
-  key.target.position.set(0, 2.2, -12.5); scene.add(key.target);
+  scene.add(new THREE.HemisphereLight(0xc3de92, 0x1b2b15, .72));
+  const key = new THREE.DirectionalLight(0xffe6ad, 1.9);
+  key.position.set(-8, 20, 12);
+  key.target.position.set(0, 3.5, TEMPLE_Z); scene.add(key.target);
   if (WANT_SHADOW) {
     key.castShadow = true;
     const S = LOW ? 1024 : 2048;
@@ -3890,35 +4267,8 @@ function buildLights() {
   }
   scene.add(key); WORLD.key = key;
 
-  /* moonlight: no shadow, no fill, purely a rim down the right-hand slope of
-     every roof — without it the hall is a flat black cut-out against the sky */
-  const moonKey = new THREE.DirectionalLight(0xff6a42, .52);
-  moonKey.position.set(26, 30, -60);
-  moonKey.target.position.set(0, 8, -40); scene.add(moonKey.target);
-  scene.add(moonKey);
-
-  /* The hall's own lamps. They light the podium and the top of the flight and
-     nothing else — a range that reaches the roof turns the whole building into
-     a paper lantern and the silhouette disappears. */
-  const hallL = new THREE.PointLight(0xff8a26, 2.3, 15, 2);
-  hallL.position.set(0, PODIUM + 1.2, TEMPLE_Z + 8.6); scene.add(hallL); WORLD.hallLight = hallL;
-  [-1, 1].forEach(s => {
-    const w = new THREE.PointLight(0xff8420, 2.2, 11, 2);
-    w.position.set(s * 11.4, PODIUM + 1.2, TEMPLE_Z + 5.6); scene.add(w);
-  });
-
-  /* the moon throws almost nothing, but a trace of red high on the right
-     keeps it attached to the scene instead of floating on top of it */
-  const moonL = new THREE.PointLight(0xff3a1c, 3.0, 46, 2);
-  moonL.position.set(11.0, 17.0, -24.0); scene.add(moonL); WORLD.moonLight = moonL;
-
-  const fill = new THREE.PointLight(0x86c6d2, 0.95, 30, 2);
-  fill.position.set(-1, 13.5, -16.0); scene.add(fill);
-
-  /* the flight is the spine of the composition — without a lamp of its own it
-     falls into the same black as the ground and the eye has nothing to climb */
-  const stairL = new THREE.PointLight(0xffa049, 4.2, 17, 2);
-  stairL.position.set(0, 7.6, -26.0); scene.add(stairL);
+  const fill = new THREE.PointLight(0x9acb53, 2.4, 38, 2);
+  fill.position.set(-2, 8, TEMPLE_Z + 6); scene.add(fill);
 }
 /* ====================================================== 6 · planar mirror */
 /* ================================================== 7 · post-processing */
@@ -4032,12 +4382,12 @@ function renderPost() {
 
 /* ================================================= 8 · the camera rig */
 const CAM = [
-  { p: [  0.0, 4.05, 13.6 ], t: [  0.0, 6.60, -18.0 ], fov: 36 },  /* 0 hero        */
-  { p: [ -5.6, 2.35, 11.6 ], t: [  1.2, 5.60, -14.0 ], fov: 48 },  /* 1 the sanmon  */
-  { p: [  1.2, 3.60,  2.2 ], t: [ -0.6, 7.50, -22.0 ], fov: 40 },  /* 2 gardens     */
-  { p: [  5.2, 2.10, -3.4 ], t: [ -2.6, 7.00, -20.0 ], fov: 46 },  /* 3 craft       */
-  { p: [  0.0, 7.60, -16.0 ], t: [  0.0, 13.0, -40.0 ], fov: 42 }, /* 4 afterlight  */
-  { p: [  0.0, 10.5, -20.0 ], t: [  0.0, 3.00, -34.0 ], fov: 46 }  /* 5 footer      */
+  { p: [  0.0, 5.0, 14.2 ], t: [  0.0, 4.4, -22.0 ], fov: 38 },  /* 0 hero        */
+  { p: [ -6.5, 4.4, 10.0 ], t: [  0.0, 3.6, -23.0 ], fov: 43 },  /* 1 shop story  */
+  { p: [  0.0, 5.2,  4.5 ], t: [  0.0, 4.0, -24.0 ], fov: 39 },  /* 2 menu        */
+  { p: [  6.8, 4.3,  1.5 ], t: [  0.0, 3.6, -24.0 ], fov: 43 },  /* 3 products    */
+  { p: [  0.0, 9.0, -7.0 ], t: [  0.0, 3.2, -23.0 ], fov: 44 },  /* 4 location    */
+  { p: [  0.0, 8.0, -10.0 ], t: [  0.0, 2.3, -23.0 ], fov: 46 } /* 5 footer      */
 ];
 const RIG = { prog: 0, smooth: 0, mx: 0, my: 0, tmx: 0, tmy: 0, intro: 0, focus: -1, focusAmt: 0 };
 let curveP, curveT, tmpCam;
@@ -4169,7 +4519,7 @@ function wireReveals() {
    when each heading starts. */
 function splitHeadingWords() {
   if (REDUCE) return;
-  $$('h1.display, h2.display').forEach(heading => {
+  $$('h1.display, h2.display').filter(heading => !heading.closest('dialog')).forEach(heading => {
     const lines = heading.querySelectorAll('.mask-line');
     const targets = lines.length ? [].slice.call(lines) : [heading];
     targets.forEach(target => {
@@ -4329,7 +4679,7 @@ function wireHeroExit() {
 function wireNav() {
   let last = 0;
   const rail = $('#rail');
-  const names = ['The Hidden Gate', 'The Sanmon', 'Still Gardens', 'Sacred Craft', 'Afterlight', 'Colophon'];
+  const names = ['Beranda', 'Tentang toko', 'Menu segar', 'Pilih dan pesan', 'Lokasi', 'Informasi'];
   SECS.forEach((s, i) => {
     const b = document.createElement('button');
     b.innerHTML = '<i></i>'; b.title = names[i] || '';
@@ -4338,7 +4688,7 @@ function wireNav() {
     rail.appendChild(b);
   });
   const dots = $$('#rail button');
-  const links = $$('.nav-link');
+  const links = $$('.nav-link[href]');
   const burger = $('.nav-burger');
   const closeMenu = () => {
     nav.classList.remove('menu-open');
@@ -4403,6 +4753,257 @@ function wireFocus() {
     el.addEventListener('mouseenter', () => set(+el.dataset.les % 4));
     el.addEventListener('mouseleave', () => set(-1));
   });
+}
+
+function wireProducts() {
+  const cart = new Map();
+  const summary = $('#cart-summary'), total = $('#cart-total');
+  const checkout = $('#checkout-dialog');
+  const checkoutButton = $('#checkout-button');
+  const checkoutForm = $('#checkout-form');
+  const checkoutReceipt = $('#checkout-receipt');
+  const checkoutItems = $('#checkout-items');
+  const checkoutPay = $('#checkout-pay');
+  const checkoutPayLabel = $('#checkout-pay-label');
+  const checkoutError = $('#checkout-error');
+  const buyerInput = $('#checkout-buyer');
+  const admin = $('#admin-dialog');
+  const adminBody = $('#admin-history-body');
+  const adminEmpty = $('#admin-empty');
+  const adminClear = $('#admin-clear');
+  const adminStatus = $('#admin-live-status');
+  const historyKey = 'pokat-kocok-demo-orders-v1';
+  let processing = false;
+  let historyError = '';
+  let orderHistory = readHistory();
+  const formatPrice = amount => 'Rp' + new Intl.NumberFormat('id-ID').format(amount);
+  const cartTotal = () => Array.from(cart.values()).reduce((sum, entry) => sum + entry.quantity * entry.price, 0);
+
+  function parseHistory(raw) {
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) throw new TypeError('Format riwayat checkout tidak valid.');
+    const valid = parsed.every(order =>
+      order && typeof order.reference === 'string' &&
+      typeof order.buyer === 'string' && typeof order.createdAt === 'string' &&
+      Number.isFinite(Date.parse(order.createdAt)) &&
+      Array.isArray(order.items) && order.items.every(item =>
+        item && typeof item.name === 'string' &&
+        Number.isInteger(item.quantity) && item.quantity > 0 &&
+        Number.isFinite(item.price) && item.price > 0) &&
+      Number.isFinite(order.total) && order.total >= 0 &&
+      typeof order.method === 'string' && order.status === 'SIMULASI SELESAI');
+    if (!valid) throw new TypeError('Isi riwayat checkout tidak valid.');
+    return parsed;
+  }
+
+  function readHistory() {
+    try {
+      return parseHistory(localStorage.getItem(historyKey));
+    } catch (error) {
+      historyError = 'Riwayat tidak dapat dibaca dari penyimpanan browser.';
+      console.error('Gagal membaca riwayat checkout demo:', error);
+      return null;
+    }
+  }
+
+  function setHistoryError(message, error) {
+    historyError = message;
+    console.error(message, error);
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const orders = orderHistory || [];
+    $('#admin-order-count').textContent = String(orders.length);
+    $('#admin-order-total').textContent = formatPrice(orders.reduce((sum, order) => sum + order.total, 0));
+    adminBody.replaceChildren(...orders.map(order => {
+      const row = document.createElement('tr');
+      const values = [
+        new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(order.createdAt)),
+        order.reference,
+        order.buyer,
+        order.items.map(item => item.name + ' × ' + item.quantity).join(', '),
+        order.method,
+        formatPrice(order.total),
+        order.status
+      ];
+      values.forEach((value, index) => {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        if (index === 5) cell.className = 'admin-state';
+        row.appendChild(cell);
+      });
+      return row;
+    }));
+    adminEmpty.hidden = orders.length > 0;
+    adminEmpty.textContent = historyError || 'Belum ada transaksi simulasi.';
+    adminClear.disabled = orders.length === 0;
+    adminStatus.textContent = historyError
+      ? 'Penyimpanan lokal bermasalah · checkout tidak akan dicatat.'
+      : 'Demo lokal · pembaruan otomatis pada tab browser ini.';
+  }
+
+  function saveOrder(order) {
+    if (!orderHistory) {
+      checkoutError.textContent = 'Riwayat tidak tersedia. Pesanan demo tidak dapat disimpan.';
+      checkoutError.hidden = false;
+      return false;
+    }
+    const next = [order, ...orderHistory];
+    try {
+      localStorage.setItem(historyKey, JSON.stringify(next));
+      orderHistory = next;
+      historyError = '';
+      renderHistory();
+      return true;
+    } catch (error) {
+      setHistoryError('Gagal menyimpan riwayat checkout demo.', error);
+      checkoutError.textContent = 'Pesanan tidak tersimpan. Periksa ruang penyimpanan browser lalu coba lagi.';
+      checkoutError.hidden = false;
+      return false;
+    }
+  }
+
+  renderHistory();
+  window.addEventListener('storage', event => {
+    if (event.key !== historyKey && event.key !== null) return;
+    try {
+      orderHistory = parseHistory(event.newValue);
+      historyError = '';
+      renderHistory();
+    } catch (error) {
+      orderHistory = null;
+      setHistoryError('Riwayat dari tab lain tidak dapat dibaca.', error);
+    }
+  });
+
+  $$('[data-open-admin]').forEach(button => button.addEventListener('click', () => {
+    const navigation = $('#nav'), burger = $('.nav-burger');
+    if (navigation.classList.contains('menu-open')) {
+      navigation.classList.remove('menu-open');
+      burger.classList.remove('active');
+      burger.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('nav-open');
+    }
+    renderHistory();
+    admin.showModal();
+  }));
+  $$('[data-admin-close]').forEach(button => button.addEventListener('click', () => admin.close()));
+  admin.addEventListener('click', event => {
+    if (event.target === admin) admin.close();
+  });
+  adminClear.addEventListener('click', () => {
+    if (!orderHistory?.length || !window.confirm('Hapus semua riwayat simulasi dari browser ini?')) return;
+    try {
+      localStorage.removeItem(historyKey);
+      orderHistory = [];
+      historyError = '';
+      renderHistory();
+    } catch (error) {
+      setHistoryError('Gagal menghapus riwayat checkout demo.', error);
+    }
+  });
+
+  $$('.add-product').forEach(button => {
+    button.addEventListener('click', () => {
+      const name = button.dataset.add;
+      const price = Number(button.dataset.price);
+      if (!name || !Number.isFinite(price) || price <= 0) return;
+      const item = cart.get(name) || { quantity: 0, price };
+      item.quantity += 1;
+      cart.set(name, item);
+      const itemCount = Array.from(cart.values()).reduce((sum, entry) => sum + entry.quantity, 0);
+      const orderTotal = cartTotal();
+      summary.textContent = Array.from(cart, ([itemName, entry]) => itemName + ' × ' + entry.quantity).join(' · ');
+      total.textContent = formatPrice(orderTotal);
+      checkoutButton.disabled = itemCount === 0;
+      button.textContent = 'Ditambahkan (' + item.quantity + ')';
+      button.setAttribute('aria-label', 'Tambah ' + name + ' ke pesanan, jumlah ' + item.quantity);
+      summary.setAttribute('aria-label', itemCount + ' menu dipilih, total ' + formatPrice(orderTotal));
+    });
+  });
+
+  checkoutButton.addEventListener('click', () => {
+    if (!cart.size) return;
+    checkoutError.hidden = true;
+    buyerInput.value = '';
+    buyerInput.setCustomValidity('');
+    checkoutItems.replaceChildren(...Array.from(cart, ([name, item]) => {
+      const row = document.createElement('li');
+      const label = document.createElement('span');
+      const price = document.createElement('b');
+      label.textContent = name + ' × ' + item.quantity;
+      price.textContent = formatPrice(item.quantity * item.price);
+      row.append(label, price);
+      return row;
+    }));
+    $('#checkout-grand-total').textContent = formatPrice(cartTotal());
+    checkoutForm.hidden = false;
+    checkoutReceipt.hidden = true;
+    checkout.showModal();
+  });
+
+  checkoutPay.addEventListener('click', () => {
+    if (!cart.size || processing) return;
+    buyerInput.value = buyerInput.value.trim();
+    buyerInput.setCustomValidity(buyerInput.value ? '' : 'Masukkan nama pembeli.');
+    if (!buyerInput.reportValidity()) return;
+    processing = true;
+    checkoutPay.disabled = true;
+    checkoutPayLabel.textContent = 'Memproses simulasi…';
+    checkoutError.hidden = true;
+    const amount = cartTotal();
+    const items = Array.from(cart, ([name, item]) => ({ name, quantity: item.quantity, price: item.price }));
+    const itemSummary = items.map(item => item.name + ' × ' + item.quantity).join(' · ');
+    const buyer = buyerInput.value;
+    const method = $('input[name="payment-method"]:checked').value;
+    setTimeout(() => {
+      if (!checkout.open) return;
+      const reference = 'DEMO-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      const order = {
+        reference,
+        createdAt: new Date().toISOString(),
+        buyer,
+        items,
+        total: amount,
+        method,
+        status: 'SIMULASI SELESAI'
+      };
+      if (!saveOrder(order)) {
+        processing = false;
+        checkoutPay.disabled = false;
+        checkoutPayLabel.textContent = 'Simulasikan pembayaran';
+        return;
+      }
+      $('#checkout-reference').textContent = reference;
+      $('#checkout-receipt-details').textContent =
+        buyer + ' · ' + itemSummary + ' · ' + formatPrice(amount) + ' · Metode: ' + method;
+      checkoutForm.hidden = true;
+      checkoutReceipt.hidden = false;
+      processing = false;
+      cart.clear();
+      summary.textContent = 'Belum ada menu dipilih.';
+      summary.removeAttribute('aria-label');
+      total.textContent = formatPrice(0);
+      checkoutButton.disabled = true;
+      $$('.add-product').forEach(button => {
+        button.textContent = 'Tambah';
+        button.removeAttribute('aria-label');
+      });
+    }, 850);
+  });
+
+  buyerInput.addEventListener('input', () => buyerInput.setCustomValidity(''));
+  checkout.addEventListener('close', () => {
+    processing = false;
+    checkoutPay.disabled = false;
+    checkoutPayLabel.textContent = 'Simulasikan pembayaran';
+  });
+  checkout.addEventListener('click', event => {
+    if (event.target === checkout && !processing) checkout.close();
+  });
+  $$('[data-checkout-close]').forEach(button => button.addEventListener('click', () => checkout.close()));
 }
 
 function wireCursor() {
@@ -4635,7 +5236,7 @@ function updateWorld(dt) {
       const st = clamp((WORD.reveal - i * .075) / .62, 0, 1);
       const e = easeOut(st);
       g.position.y = g.userData.baseY - (1 - e) * (WORD.ink.asc * 1.15);
-      g.material.opacity = e * (1 - near * .96);
+      g.material.opacity = .18 * e * (1 - near * .96);
       g.visible = g.material.opacity > .004;
     });
   }
@@ -4703,33 +5304,9 @@ function queue() { TIMER ? setTimeout(() => frame(performance.now()), 16) : requ
 const JOBS = [
   ['Reading the type', () => document.fonts && document.fonts.load('600 320px Wordmark')],
   ['Pouring the ground', () => { initGL(); WORLD.uT = { value: 0 }; buildRig(); buildLights(); }],
-  ['Cutting the approach', () => buildShell()],
-  ['Raising the hall', () => buildTemple()],
-  ['Hanging the moon', () => buildMoon()],
-  ['Setting the gate', () => buildTorii()],
-  ['Placing the stones', () => {
-    buildRocks();
-    buildLantern(7.4, -7.0, 1.15); buildLantern(-7.6, -5.2, 1.0);
-    /* The pairs flanking the flight were given flat heights — 2 and PODIUM —
-       and the flight does not reach either at those depths, so both pairs hung
-       in the air. Solve the step under each one from the same constants the
-       treads and cheeks are built from, and they stand on the rail instead of
-       beside it. */
-    const stepAt   = z => Math.max(0, (STAIR_Z0 - z) / STAIR_RUN - .5);
-    const cheekTop = z => (stepAt(z) + 1) * (PODIUM / STEPS) + .45;
-    const cheekX   = z => (STAIR_W + (STEPS - stepAt(z)) * .052) / 2 + .45;
-    [-14.4, -23.5].forEach((z, i) => {
-      const sc = i ? .95 : .90;
-      buildLantern( cheekX(z), z, sc, cheekTop(z));
-      buildLantern(-cheekX(z), z, sc, cheekTop(z));
-    });
-  }],
-  ['Growing the maples', () => {
-    buildMaple(71, 12.6, -13.0, 1.05); buildMaple(72, -11.8, -9.4, .95);
-    buildMaple(73, 9.2, -19.0, .82);   buildMaple(74, -14.5, -17.5, 1.0);
-    buildMaple(75, 16.5, -6.0, .88);
-  }],
-  ['Painting the near grass', () => buildForeground()],
+  ['Setting the market', () => buildMarketShell()],
+  ['Opening the juice stand', () => buildJuiceShop()],
+  ['Adding fresh fruit', () => { buildCitrus(); buildProduceForeground(); }],
   ['Cutting the word', () => buildWordmark()],
   ['Raising the mist', () => { buildAtmosphere(); buildLeafFall(); buildWisps(); }],
   ['Polishing the water', () => {
@@ -4749,7 +5326,7 @@ const JOBS = [
 
 function boot() {
   makeGrain();
-  wireReveals(); wireForegroundStages(); wireNav(); wireHeroExit(); wireFocus(); wireCursor();
+  wireReveals(); wireForegroundStages(); wireNav(); wireHeroExit(); wireFocus(); wireProducts(); wireCursor();
   document.body.classList.add('is-locked');
   let i = 0;
   const step = () => {
